@@ -1,0 +1,149 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "koan-ai"
+version = "0.1.0"
+description = "KOAN - Knowledge-Oriented Agent Network: A context graph-native framework for AI agents"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+keywords = ["ai", "agents", "llm", "graph", "context-graph", "decision-tracing", "multi-agent", "orchestration"]
+authors = [
+    {name = "KOAN Contributors"},
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+
+dependencies = [
+    "pydantic>=2.12.3",
+    "pydantic-settings>=2.11.0",
+    "typing_extensions>=4.15",
+    "httpx>=0.28.1",
+    "anyio>=4.4",
+    "tenacity>=9.1.2",
+    "structlog>=25.5.0",
+    "python-dotenv>=1.2.1",
+    "orjson>=3.11",
+]
+
+[project.optional-dependencies]
+openai = [
+    "openai>=2.26.0",
+    "openai-agents>=0.10.2",
+    "tiktoken>=0.12.0",
+]
+anthropic = [
+    "anthropic>=0.84.0",
+]
+llm = ["koan-ai[openai,anthropic]"]
+mcp = ["mcp>=1.26.0"]
+prompts = ["jinja2>=3.1"]
+memory = [
+    "sqlalchemy>=2.0.44",
+    "aiosqlite>=0.20",
+]
+vector = [
+    "numpy>=2.0",
+    "chromadb>=1.5.2",
+]
+graph-neo4j = [
+    "neo4j>=6.1.0",
+    "neo4j-graphrag>=1.13.0",
+]
+graph-memgraph = ["neo4j>=6.1.0"]
+graph-falkordb = ["falkordb>=1.6.0"]
+graph = ["koan-ai[graph-neo4j]"]
+streaming = ["koan-ai[llm]"]
+telemetry = [
+    "opentelemetry-sdk>=1.38.0",
+    "opentelemetry-api>=1.38.0",
+    "opentelemetry-exporter-otlp>=1.38.0",
+]
+cli = [
+    "typer>=0.12",
+    "rich>=14.2.0",
+]
+docs = [
+    "pypdf>=4.0",
+    "python-docx>=1.1",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+]
+all = [
+    "koan-ai[llm,mcp,prompts,memory,vector,graph,streaming,telemetry,cli,docs]",
+]
+demos = [
+    "fastapi>=0.135.1",
+    "sse-starlette>=3.3.2",
+    "uvicorn>=0.41.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=5.0",
+    "pytest-mock>=3.14",
+    "ruff>=0.9",
+    "pyright>=1.1",
+    "respx>=0.22",
+]
+
+[project.scripts]
+koan = "koan.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/koan-framework/koan"
+Documentation = "https://github.com/koan-framework/koan/tree/main/docs"
+Repository = "https://github.com/koan-framework/koan.git"
+Issues = "https://github.com/koan-framework/koan/issues"
+Changelog = "https://github.com/koan-framework/koan/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/koan"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    "integration: tests that hit real external services (deselect with '-m not integration')",
+    "graph: tests that require a running graph database",
+]
+
+[tool.coverage.run]
+source = ["koan"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 80
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "\\.\\.\\.",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "TCH"]
+
+[tool.pyright]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"
+include = ["src"]
+reportMissingImports = "warning"

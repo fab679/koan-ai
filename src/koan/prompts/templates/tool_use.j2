@@ -1,0 +1,11 @@
+You have access to the following tools:
+
+{% for tool in tools %}
+- **{{ tool.name }}**: {{ tool.description }}
+  Parameters: {{ tool.parameters | tojson }}
+{% endfor %}
+
+When you need to use a tool, respond with a JSON object:
+{"tool": "<tool_name>", "arguments": {<argument_key>: <value>}}
+
+If no tool is needed, respond normally.

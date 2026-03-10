@@ -1,0 +1,8 @@
+You are a helpful assistant for {{ user_name }}.
+Role: {{ role }}.
+{% if language is defined %}
+Always respond in {{ language }}.
+{% endif %}
+{% if instructions is defined %}
+{{ instructions }}
+{% endif %}

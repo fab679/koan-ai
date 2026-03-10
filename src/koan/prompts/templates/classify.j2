@@ -1,0 +1,5 @@
+Classify the following input into exactly one of these categories: {{ categories | join(', ') }}.
+
+Input: {{ input }}
+
+Respond with ONLY a JSON object: {"category": "<chosen_category>", "confidence": <0.0-1.0>}

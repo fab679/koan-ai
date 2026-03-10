@@ -1,0 +1,63 @@
+<svg width="420" height="420" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+
+<style>
+
+/* LIGHT MODE */
+.bg { fill:#ffffff; }
+.enso { stroke:#0f172a; }
+.links { stroke:#64748b; }
+.center { fill:#16a34a; }
+.text { fill:#0f172a; }
+
+/* DARK MODE */
+@media (prefers-color-scheme: dark) {
+  .bg { fill:#0f172a; }
+  .enso { stroke:#38bdf8; }
+  .links { stroke:#94a3b8; }
+  .center { fill:#22c55e; }
+  .text { fill:#e2e8f0; }
+}
+
+</style>
+
+<!-- Background -->
+<rect class="bg" width="100%" height="100%" />
+
+<!-- Zen Circle -->
+<circle cx="210" cy="210" r="170"
+        class="enso"
+        stroke-width="4"
+        fill="none"
+        stroke-dasharray="6 6"/>
+
+<!-- Graph Connections -->
+<g class="links" stroke-width="2">
+  <line x1="210" y1="210" x2="210" y2="80"/>
+  <line x1="210" y1="210" x2="330" y2="140"/>
+  <line x1="210" y1="210" x2="330" y2="280"/>
+  <line x1="210" y1="210" x2="210" y2="340"/>
+  <line x1="210" y1="210" x2="90" y2="280"/>
+  <line x1="210" y1="210" x2="90" y2="140"/>
+</g>
+
+<!-- Colored Knowledge Nodes -->
+<circle cx="210" cy="80" r="9" fill="#f43f5e"/>   <!-- red -->
+<circle cx="330" cy="140" r="9" fill="#3b82f6"/>  <!-- blue -->
+<circle cx="330" cy="280" r="9" fill="#eab308"/>  <!-- yellow -->
+<circle cx="210" cy="340" r="9" fill="#a855f7"/>  <!-- purple -->
+<circle cx="90" cy="280" r="9" fill="#f97316"/>   <!-- orange -->
+<circle cx="90" cy="140" r="9" fill="#14b8a6"/>   <!-- teal -->
+
+<!-- Central Agent -->
+<circle cx="210" cy="210" r="18" class="center"/>
+
+<!-- Framework Name -->
+<text x="210" y="395"
+      class="text"
+      font-family="Inter, Arial, sans-serif"
+      font-size="28"
+      text-anchor="middle"
+      letter-spacing="4">
+</text>
+
+</svg>

@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+*.whl
+*.tar.gz
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.claude/
+
+# Environment
+.env
+.env.local
+.env.*
+!.env.example
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# Type checking
+.pyright/
+.mypy_cache/
+
+# uv
+uv.lock
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker volumes (local dev)
+docker/data/
+
+# SQLite databases (created by demos)
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+
+# Private planning docs
+CONTEXT_GRAPHS_BLUEPRINT.md
+Context Graph: Decision Tracing for AI Agents.md
+AI’s trillion-dollar opportunity: Context graphs.md
+AI_FRAMEWORK_BUILD_INSTRUCTIONS.md
+IMPLEMENTATION_PLAN.md

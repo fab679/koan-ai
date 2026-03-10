@@ -1,0 +1,68 @@
+# KOAN — Graph Database Containers
+# Usage: docker compose -f docker/docker-compose.graph.yml --profile <db> up -d
+# Profiles: falkordb, memgraph, neo4j
+
+services:
+
+  # -- FalkorDB (Redis protocol, Cypher queries) ---------------------
+  falkordb:
+    image: falkordb/falkordb:v4.16.5
+    profiles: ["falkordb"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - falkordb_data:/data
+    environment:
+      - FALKORDB_ARGS=THREAD_COUNT 4
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 3
+
+  # -- FalkorDB Browser (graph visualization UI) -----------------------
+  falkordb-browser:
+    image: falkordb/falkordb-browser:latest
+    profiles: ["falkordb"]
+    ports:
+      - "3000:3000"
+    depends_on:
+      falkordb:
+        condition: service_healthy
+
+  # -- Memgraph (Bolt protocol, Cypher queries) ----------------------
+  memgraph:
+    image: memgraph/memgraph-mage:3.2.0
+    profiles: ["memgraph"]
+    ports:
+      - "7687:7687"
+      - "7444:7444"
+    volumes:
+      - memgraph_data:/var/lib/memgraph
+    environment:
+      - MEMGRAPH_ARGS=--log-level=WARNING
+    healthcheck:
+      test: ["CMD-SHELL", "echo 'RETURN 1;' | mgconsole || exit 1"]
+      interval: 5s
+      retries: 3
+
+  # -- Neo4j (Bolt protocol, Cypher queries) -------------------------
+  neo4j:
+    image: neo4j:2026.02.2
+    profiles: ["neo4j"]
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j_data:/data
+    environment:
+      - NEO4J_AUTH=neo4j/koan-dev-password
+      - NEO4J_PLUGINS=["apoc"]
+    healthcheck:
+      test: ["CMD-SHELL", "neo4j status || exit 1"]
+      interval: 10s
+      retries: 5
+
+volumes:
+  falkordb_data:
+  memgraph_data:
+  neo4j_data:
